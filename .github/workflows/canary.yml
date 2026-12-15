@@ -101,12 +101,18 @@ jobs:
           modellist="$GITHUB_WORKSPACE/devices/model.list"
 
           checkAPI="$( curl -s https://flash.android.com/ | grep -o '<body data-client-config=.*' | cut -d\; -f2 | cut -d\& -f1 )"
+          if [[ -z "$checkAPI" ]]; then
+            echo "Unable to detect the Flash API key"
+            exit 1
+          fi
+
           if [[ "$checkAPI" != "$APIKEY" ]]; then
             echo "NEWAPIKEY=$checkAPI" >> $GITHUB_ENV
             echo "NEWAPI=1" >> $GITHUB_ENV
           else
             echo "NEWAPI=0" >> $GITHUB_ENV
           fi
+          APIKEY="$checkAPI"
 
           chunkSize=$(( 8 * 1024 * 1024 ))
           index=0
