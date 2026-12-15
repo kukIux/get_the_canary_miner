@@ -119,12 +119,15 @@ jobs:
           updatedFiles=0
           for product in $PRODUCTS; do
             echo -e "\n"
-            activeJson=$( curl -s --header 'Referer: https://flash.android.com' "https://content-flashstation-pa.googleapis.com/v1/builds?product=$product&key=$APIKEY" | jq -c '.flashstationBuild.[] | select( .previewMetadata.active ) | .licenseText = [ "sure" ]' )
-            jq '.' <<< "$activeJson"
+            activeJson=$( curl -fsS --header 'Referer: https://flash.android.com' "https://content-flashstation-pa.googleapis.com/v1/builds?product=$product&key=$APIKEY" | jq -c '.flashstationBuild[]? | select(.previewMetadata.id != null and .factoryImageDownloadUrl != null) | .licenseText = [ "sure" ]' )
+            if [[ -z "$activeJson" ]]; then
+              echo "No published builds returned for $product"
+              exit 1
+            fi
 
             let index++
 
-            # Keep only one of each kind of active Beta/Canary
+            # Keep the latest published build for each Beta/Canary track
             activeNames=()
             echo '{}' > fs.json
             for id in $( jq -r '.previewMetadata.id' <<< "$activeJson" ); do
@@ -291,9 +294,9 @@ jobs:
               jq 'reduce (.[] | select( .previewMetadata.canary? | not ) | {"releaseId":(.previewMetadata.id), "target":(.target), "buildName":(.releaseCandidateName), "buildId":(.buildId), "url":(.factoryImageDownloadUrl)}) as $obj ([]; . += [$obj])' dev.json > bet.json
                   
               jq --arg DEV "${product%_*}" --arg T "$( date +%s )" --slurpfile LIST can.json --arg NAME "$modelName" \
-                      '.canaries += {($DEV):{"name":($NAME), "updated":($T),"releases":($LIST | .[])}}' "$catalog" > temp1.json
+                      '.canaries += {($DEV):{"name":($NAME), "updated":($T),"releases":$LIST[0]}}' "$catalog" > temp1.json
               jq --arg DEV "${product%_*}" --arg T "$( date +%s )" --slurpfile LIST bet.json --arg NAME "$modelName" \
-                      '.betas += {($DEV):{"name":($NAME), "updated":($T),"releases":($LIST | .[])}}' temp1.json > temp2.json
+                      '.betas += {($DEV):{"name":($NAME), "updated":($T),"releases":$LIST[0]}}' temp1.json > temp2.json
               if [[ "$( wc -l < temp2.json )" -gt 42 ]]; then mv -f temp2.json "$catalog"; fi
               rm -f temp*.json dev.json can.json bet.json
             fi
