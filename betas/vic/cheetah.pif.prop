@@ -1,0 +1,41 @@
+# Build Fields
+MANUFACTURER=Google
+MODEL=Pixel 7 Pro
+FINGERPRINT=google/cheetah_beta/cheetah:15/BP11.241210.004/12926906:user/release-keys
+BRAND=google
+PRODUCT=cheetah_beta
+DEVICE=cheetah
+RELEASE=15
+ID=BP11.241210.004
+INCREMENTAL=12926906
+TYPE=user
+TAGS=release-keys
+SECURITY_PATCH=2025-01-05
+DEVICE_INITIAL_SDK_INT=33
+
+# System Properties
+ro.build.fingerprint=google/cheetah_beta/cheetah:15/BP11.241210.004/12926906:user/release-keys
+ro.build.id=BP11.241210.004
+ro.product.device=cheetah
+ro.product.name=cheetah_beta
+ro.build.version.security_patch=2025-01-05
+ro.board.first_api_level=32
+ro.product.first_api_level=33
+
+# Advanced Settings
+spoofBuild=1
+spoofProps=1
+spoofProvider=0
+spoofSignature=0
+spoofVendingFinger=0
+spoofVendingSdk=0
+verboseLogs=0
+
+# Released: 2026-12-16
+# Estimated Expiry: 2027-01-27
+
+# previewMetadata:
+#   id: vic-qpr2-beta3
+#   releaseTrackName: Android 15 QPR2
+#   releaseTrackVersionName: Beta 3
+# Factory img: https://dl.google.com/developers/android/vic/images/factory/cheetah_beta-bp11.241210.004-factory-430bc869.zip

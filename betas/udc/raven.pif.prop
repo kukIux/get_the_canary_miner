@@ -1,0 +1,41 @@
+# Build Fields
+MANUFACTURER=Google
+MODEL=Pixel 6 Pro
+FINGERPRINT=google/raven_beta/raven:14/AP21.240305.006/11864678:user/release-keys
+BRAND=google
+PRODUCT=raven_beta
+DEVICE=raven
+RELEASE=14
+ID=AP21.240305.006
+INCREMENTAL=11864678
+TYPE=user
+TAGS=release-keys
+SECURITY_PATCH=2024-03-05
+DEVICE_INITIAL_SDK_INT=31
+
+# System Properties
+ro.build.fingerprint=google/raven_beta/raven:14/AP21.240305.006/11864678:user/release-keys
+ro.build.id=AP21.240305.006
+ro.product.device=raven
+ro.product.name=raven_beta
+ro.build.version.security_patch=2024-03-05
+ro.board.first_api_level=32
+ro.product.first_api_level=31
+
+# Advanced Settings
+spoofBuild=1
+spoofProps=1
+spoofProvider=0
+spoofSignature=0
+spoofVendingFinger=0
+spoofVendingSdk=0
+verboseLogs=0
+
+# Released: 2026-12-16
+# Estimated Expiry: 2027-01-27
+
+# previewMetadata:
+#   id: udc-qpr3-beta2.2
+#   releaseTrackName: Android 14 QPR3
+#   releaseTrackVersionName: Beta 2.2
+# Factory img: https://dl.google.com/developers/android/udc/images/factory/raven_beta-ap21.240305.006-factory-e0cbcfed.zip

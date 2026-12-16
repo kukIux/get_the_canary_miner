@@ -1,0 +1,41 @@
+# Build Fields
+MANUFACTURER=Google
+MODEL=Pixel 9 Pro XL
+FINGERPRINT=google/komodo_beta/komodo:15/BP11.241121.013/12873528:user/release-keys
+BRAND=google
+PRODUCT=komodo_beta
+DEVICE=komodo
+RELEASE=15
+ID=BP11.241121.013
+INCREMENTAL=12873528
+TYPE=user
+TAGS=release-keys
+SECURITY_PATCH=2024-12-05
+DEVICE_INITIAL_SDK_INT=34
+
+# System Properties
+ro.build.fingerprint=google/komodo_beta/komodo:15/BP11.241121.013/12873528:user/release-keys
+ro.build.id=BP11.241121.013
+ro.product.device=komodo
+ro.product.name=komodo_beta
+ro.build.version.security_patch=2024-12-05
+ro.board.first_api_level=32
+ro.product.first_api_level=34
+
+# Advanced Settings
+spoofBuild=1
+spoofProps=1
+spoofProvider=0
+spoofSignature=0
+spoofVendingFinger=0
+spoofVendingSdk=0
+verboseLogs=0
+
+# Released: 2026-12-16
+# Estimated Expiry: 2027-01-27
+
+# previewMetadata:
+#   id: vic-qpr2-beta2.1
+#   releaseTrackName: Android 15 QPR2
+#   releaseTrackVersionName: Beta 2.1
+# Factory img: https://dl.google.com/developers/android/vic/images/factory/komodo_beta-bp11.241121.013-factory-4b05930f.zip
